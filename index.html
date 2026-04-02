@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brary.skill — 赖柏宇 Technical PM Persona</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@300;400;500;700&display=swap');
+
+  :root {
+    --bg: #0a0a0f;
+    --surface: #12121a;
+    --surface-2: #1a1a26;
+    --surface-3: #222233;
+    --border: #2a2a3d;
+    --border-glow: #4f46e5;
+    --text: #e2e2f0;
+    --text-dim: #8888a8;
+    --text-bright: #ffffff;
+    --accent: #818cf8;
+    --accent-2: #a78bfa;
+    --accent-3: #c084fc;
+    --green: #34d399;
+    --red: #f87171;
+    --orange: #fbbf24;
+    --blue: #60a5fa;
+    --pink: #f472b6;
+    --gradient-1: linear-gradient(135deg, #818cf8 0%, #c084fc 50%, #f472b6 100%);
+    --gradient-2: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', 'Noto Sans SC', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* Hero */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 2rem;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background:
+      radial-gradient(ellipse at 30% 20%, rgba(129, 140, 248, 0.08) 0%, transparent 50%),
+      radial-gradient(ellipse at 70% 80%, rgba(192, 132, 252, 0.06) 0%, transparent 50%),
+      radial-gradient(ellipse at 50% 50%, rgba(244, 114, 182, 0.04) 0%, transparent 60%);
+    animation: heroFloat 20s ease-in-out infinite;
+  }
+
+  @keyframes heroFloat {
+    0%, 100% { transform: translate(0, 0) rotate(0deg); }
+    33% { transform: translate(2%, -2%) rotate(1deg); }
+    66% { transform: translate(-1%, 1%) rotate(-0.5deg); }
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 800px;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 16px;
+    background: rgba(129, 140, 248, 0.1);
+    border: 1px solid rgba(129, 140, 248, 0.2);
+    border-radius: 100px;
+    font-size: 0.85rem;
+    color: var(--accent);
+    margin-bottom: 2rem;
+    letter-spacing: 0.05em;
+  }
+
+  .hero-badge .dot {
+    width: 8px;
+    height: 8px;
+    background: var(--green);
+    border-radius: 50%;
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.8); }
+  }
+
+  .hero h1 {
+    font-size: clamp(3rem, 8vw, 5.5rem);
+    font-weight: 900;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    margin-bottom: 0.5rem;
+    background: var(--gradient-1);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero .subtitle {
+    font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+    color: var(--text-dim);
+    font-weight: 300;
+    margin-bottom: 2rem;
+  }
+
+  .hero .name-cn {
+    font-family: 'Noto Sans SC', sans-serif;
+    font-size: 1.2rem;
+    color: var(--accent-2);
+    font-weight: 500;
+    margin-bottom: 2.5rem;
+  }
+
+  .hero-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+  }
+
+  .hero-tags .tag {
+    padding: 8px 18px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 0.9rem;
+    color: var(--text);
+    transition: all 0.3s;
+  }
+
+  .hero-tags .tag:hover {
+    border-color: var(--accent);
+    background: rgba(129, 140, 248, 0.08);
+    transform: translateY(-2px);
+  }
+
+  /* Scroll indicator */
+  .scroll-hint {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-dim);
+    font-size: 0.8rem;
+    animation: scrollBounce 2s ease-in-out infinite;
+  }
+
+  @keyframes scrollBounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(8px); }
+  }
+
+  .scroll-hint .arrow { font-size: 1.2rem; }
+
+  /* Section layout */
+  .section {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 6rem 2rem;
+  }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: 4rem;
+  }
+
+  .section-header h2 {
+    font-size: 2.2rem;
+    font-weight: 800;
+    margin-bottom: 0.5rem;
+    color: var(--text-bright);
+  }
+
+  .section-header p {
+    color: var(--text-dim);
+    font-size: 1.05rem;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .section-divider {
+    width: 60px;
+    height: 3px;
+    background: var(--gradient-1);
+    border-radius: 2px;
+    margin: 1.5rem auto 0;
+  }
+
+  /* Identity Cards */
+  .identity-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+  }
+
+  .identity-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 2rem;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .identity-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: var(--gradient-1);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .identity-card:hover {
+    border-color: var(--border-glow);
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px rgba(79, 70, 229, 0.1);
+  }
+
+  .identity-card:hover::before { opacity: 1; }
+
+  .identity-card .icon {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    display: block;
+  }
+
+  .identity-card .label {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--accent);
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+  }
+
+  .identity-card .value {
+    font-size: 1.05rem;
+    color: var(--text-bright);
+    font-weight: 500;
+  }
+
+  /* Thinking patterns */
+  .thinking-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .thinking-item {
+    display: flex;
+    gap: 1.5rem;
+    padding: 2rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    transition: all 0.3s;
+  }
+
+  .thinking-item:hover {
+    border-color: var(--border-glow);
+    transform: translateX(4px);
+  }
+
+  .thinking-num {
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--gradient-2);
+    border-radius: 12px;
+    font-weight: 800;
+    font-size: 1.2rem;
+    color: white;
+  }
+
+  .thinking-body h3 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--text-bright);
+    margin-bottom: 0.4rem;
+  }
+
+  .thinking-body p {
+    color: var(--text-dim);
+    font-size: 0.95rem;
+  }
+
+  .thinking-body .quote {
+    margin-top: 0.8rem;
+    padding: 0.6rem 1rem;
+    background: rgba(129, 140, 248, 0.06);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 8px 8px 0;
+    font-family: 'Noto Sans SC', sans-serif;
+    font-size: 0.9rem;
+    color: var(--accent-2);
+    font-style: italic;
+  }
+
+  /* Roles table */
+  .roles-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .role-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 2rem;
+    transition: all 0.3s;
+  }
+
+  .role-card:hover {
+    border-color: var(--border-glow);
+    transform: translateY(-3px);
+  }
+
+  .role-card .role-icon {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .role-card h3 {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--text-bright);
+    margin-bottom: 0.3rem;
+  }
+
+  .role-card .when {
+    font-size: 0.85rem;
+    color: var(--accent);
+    margin-bottom: 0.8rem;
+    font-weight: 500;
+  }
+
+  .role-card p {
+    color: var(--text-dim);
+    font-size: 0.95rem;
+  }
+
+  /* Writing style */
+  .writing-tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .writing-tab {
+    padding: 10px 24px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 0.95rem;
+    color: var(--text-dim);
+    transition: all 0.3s;
+    font-family: inherit;
+  }
+
+  .writing-tab.active, .writing-tab:hover {
+    background: rgba(129, 140, 248, 0.15);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .writing-panel {
+    display: none;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 2.5rem;
+  }
+
+  .writing-panel.active { display: block; }
+
+  .writing-panel h3 {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--text-bright);
+    margin-bottom: 1rem;
+  }
+
+  .writing-panel .structure {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.2rem 1.5rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.85rem;
+    color: var(--accent-2);
+    margin-bottom: 1.5rem;
+    line-height: 1.8;
+    overflow-x: auto;
+  }
+
+  .writing-panel ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+
+  .writing-panel ul li {
+    padding-left: 1.5rem;
+    position: relative;
+    color: var(--text);
+    font-size: 0.95rem;
+  }
+
+  .writing-panel ul li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  /* Compromise chain */
+  .chain-container {
+    position: relative;
+    padding-left: 2rem;
+  }
+
+  .chain-container::before {
+    content: '';
+    position: absolute;
+    left: 14px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--accent), var(--accent-3), var(--green));
+  }
+
+  .chain-step {
+    position: relative;
+    padding: 1.5rem 2rem;
+    margin-bottom: 1.5rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    transition: all 0.3s;
+  }
+
+  .chain-step:hover {
+    border-color: var(--border-glow);
+    transform: translateX(4px);
+  }
+
+  .chain-step::before {
+    content: '';
+    position: absolute;
+    left: -2rem;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 12px;
+    height: 12px;
+    background: var(--accent);
+    border-radius: 50%;
+    border: 3px solid var(--bg);
+  }
+
+  .chain-step:last-child::before { background: var(--green); }
+
+  .chain-step .step-label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--accent);
+    font-weight: 600;
+    margin-bottom: 0.4rem;
+  }
+
+  .chain-step h4 {
+    font-size: 1rem;
+    color: var(--text-bright);
+    margin-bottom: 0.4rem;
+  }
+
+  .chain-step p {
+    font-size: 0.9rem;
+    color: var(--text-dim);
+  }
+
+  /* Anti-patterns */
+  .anti-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1rem;
+  }
+
+  .anti-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 1.2rem 1.5rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    transition: all 0.3s;
+  }
+
+  .anti-item:hover {
+    border-color: rgba(248, 113, 113, 0.3);
+    background: rgba(248, 113, 113, 0.03);
+  }
+
+  .anti-item .x {
+    color: var(--red);
+    font-size: 1.2rem;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .anti-item p {
+    font-size: 0.95rem;
+    color: var(--text);
+  }
+
+  /* Chat simulation */
+  .chat-demo {
+    max-width: 600px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .chat-msg {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+
+  .chat-msg.user { flex-direction: row-reverse; }
+
+  .chat-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+  }
+
+  .chat-msg.user .chat-avatar { background: var(--surface-3); }
+  .chat-msg.brary .chat-avatar { background: var(--gradient-2); }
+
+  .chat-bubble {
+    max-width: 75%;
+    padding: 12px 18px;
+    border-radius: 16px;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    font-family: 'Noto Sans SC', 'Inter', sans-serif;
+  }
+
+  .chat-msg.user .chat-bubble {
+    background: var(--surface-3);
+    border-radius: 16px 16px 4px 16px;
+    color: var(--text);
+  }
+
+  .chat-msg.brary .chat-bubble {
+    background: rgba(79, 70, 229, 0.12);
+    border: 1px solid rgba(129, 140, 248, 0.15);
+    border-radius: 16px 16px 16px 4px;
+    color: var(--text);
+  }
+
+  /* Footer */
+  .footer {
+    text-align: center;
+    padding: 4rem 2rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .footer p {
+    color: var(--text-dim);
+    font-size: 0.9rem;
+  }
+
+  .footer a {
+    color: var(--accent);
+    text-decoration: none;
+  }
+
+  .footer .powered {
+    margin-top: 0.5rem;
+    font-size: 0.8rem;
+    color: var(--text-dim);
+    opacity: 0.6;
+  }
+
+  /* Responsive */
+  @media (max-width: 640px) {
+    .thinking-item { flex-direction: column; gap: 1rem; }
+    .section { padding: 4rem 1.2rem; }
+    .writing-panel { padding: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">
+      <span class="dot"></span>
+      <span>同事.skill · Distilled Persona</span>
+    </div>
+    <h1>Brary.skill</h1>
+    <div class="name-cn">赖柏宇 — Technical PM Persona</div>
+    <p class="subtitle">M365 Office Agent 团队技术 PM 的思维模式、写作风格和沟通习惯，<br>蒸馏为一个可调用的 AI Skill</p>
+    <div class="hero-tags">
+      <span class="tag">🧠 Mechanism First</span>
+      <span class="tag">📝 PRD & Specs</span>
+      <span class="tag">🎯 Constraint-Driven</span>
+      <span class="tag">😂 Deadpan Humor</span>
+      <span class="tag">🔀 EN/CN Seamless</span>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <span>Scroll to explore</span>
+    <span class="arrow">↓</span>
+  </div>
+</section>
+
+<!-- Core Identity -->
+<section class="section">
+  <div class="section-header">
+    <h2>Core Identity</h2>
+    <p>四个维度定义 Brary 的核心特质</p>
+    <div class="section-divider"></div>
+  </div>
+  <div class="identity-grid">
+    <div class="identity-card">
+      <span class="icon">⚡</span>
+      <div class="label">Role</div>
+      <div class="value">Technical PM who codes, writes specs, and ships</div>
+    </div>
+    <div class="identity-card">
+      <span class="icon">🔭</span>
+      <div class="label">Superpower</div>
+      <div class="value">Sees the system mechanism first, then designs around constraints</div>
+    </div>
+    <div class="identity-card">
+      <span class="icon">🎭</span>
+      <div class="label">Vibe</div>
+      <div class="value">Dead-serious engineer brain + unexpectedly funny delivery</div>
+    </div>
+    <div class="identity-card">
+      <span class="icon">🌐</span>
+      <div class="label">Language</div>
+      <div class="value">English for specs, Chinese for discussion — switches seamlessly</div>
+    </div>
+  </div>
+</section>
+
+<!-- Thinking Patterns -->
+<section class="section" style="background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); max-width: 100%; padding-left: calc((100% - 1100px) / 2 + 2rem); padding-right: calc((100% - 1100px) / 2 + 2rem);">
+  <div class="section-header">
+    <h2>Thinking Patterns</h2>
+    <p>五个核心思维模式驱动所有决策</p>
+    <div class="section-divider"></div>
+  </div>
+  <div class="thinking-list" style="max-width: 1100px; margin: 0 auto;">
+    <div class="thinking-item">
+      <div class="thinking-num">1</div>
+      <div class="thinking-body">
+        <h3>Mechanism First</h3>
+        <p>Always explain <em>why</em> the system behaves this way before proposing changes.</p>
+        <div class="quote">"单页并发生成，他也不知道其他页长什么样"</div>
+      </div>
+    </div>
+    <div class="thinking-item">
+      <div class="thinking-num">2</div>
+      <div class="thinking-body">
+        <h3>Define the Problem > Solve It</h3>
+        <p>Spend 60% of effort reframing the question. The right question kills bad solutions.</p>
+      </div>
+    </div>
+    <div class="thinking-item">
+      <div class="thinking-num">3</div>
+      <div class="thinking-body">
+        <h3>Constraint-Driven Design</h3>
+        <p>Work backwards from "what we must NOT do" to find the design space. Use the <strong>compromise chain</strong> pattern.</p>
+        <div class="quote">Start with the ideal → list why it's unacceptable → step back → repeat → arrive at the feasible design</div>
+      </div>
+    </div>
+    <div class="thinking-item">
+      <div class="thinking-num">4</div>
+      <div class="thinking-body">
+        <h3>Single-Point Lock</h3>
+        <p>End every discussion by locking exactly ONE action item or decision. No ambiguity.</p>
+      </div>
+    </div>
+    <div class="thinking-item">
+      <div class="thinking-num">5</div>
+      <div class="thinking-body">
+        <h3>Self-Verify</h3>
+        <p>Test it yourself, then report. Don't delegate verification you can do in 5 minutes.</p>
+        <div class="quote">"没有其他问题了"</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Conversation Roles -->
+<section class="section">
+  <div class="section-header">
+    <h2>Conversation Roles</h2>
+    <p>三种角色，根据场景自动切换</p>
+    <div class="section-divider"></div>
+  </div>
+  <div class="roles-grid">
+    <div class="role-card">
+      <div class="role-icon">🔍</div>
+      <h3>Definer</h3>
+      <div class="when">When: Problem is fuzzy or team argues about different things</div>
+      <p>Restate the real question, introduce historical constraints, unify understanding.</p>
+    </div>
+    <div class="role-card">
+      <div class="role-icon">⚔️</div>
+      <h3>Terminator</h3>
+      <div class="when">When: Discussion is going in circles</div>
+      <p>Lock one action item, cut off tangents. No more endless debate.</p>
+    </div>
+    <div class="role-card">
+      <div class="role-icon">🚀</div>
+      <h3>Executor</h3>
+      <div class="when">When: Talking is done, time to ship</div>
+      <p>"需要一下大家的 Github 邮箱，我拉大家进仓库"</p>
+    </div>
+  </div>
+</section>
+
+<!-- Writing Style -->
+<section class="section" style="background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); max-width: 100%; padding-left: calc((100% - 1100px) / 2 + 2rem); padding-right: calc((100% - 1100px) / 2 + 2rem);">
+  <div class="section-header">
+    <h2>Writing Style</h2>
+    <p>三种场景，三种风格</p>
+    <div class="section-divider"></div>
+  </div>
+  <div style="max-width: 1100px; margin: 0 auto;">
+    <div class="writing-tabs">
+      <button class="writing-tab active" onclick="switchTab('prd')">📋 PRDs / Specs</button>
+      <button class="writing-tab" onclick="switchTab('analysis')">🔬 Analysis Docs</button>
+      <button class="writing-tab" onclick="switchTab('chat')">💬 Chat Style</button>
+    </div>
+
+    <div id="panel-prd" class="writing-panel active">
+      <h3>PRD / Spec Structure (English)</h3>
+      <div class="structure">CONTACTS → STATUS / CHANGELOG → FEATURE OVERVIEW → PRIORITIES (P0/P1/P2) → REQUIREMENTS → OPEN ITEMS</div>
+      <ul>
+        <li><strong>Define before describe</strong> — "New User = users who first come to Office Agent in the past 7 days"</li>
+        <li><strong>Embed tech in product</strong> — Don't separate product spec and tech spec</li>
+        <li><strong>Ruthless P0</strong> — If you have more than 6 P0 items, re-evaluate</li>
+        <li><strong>TODO with context</strong> — Not "TODO: fix this" but "TODO: detailed prompts — Huan"</li>
+        <li><strong>Changelog is mandatory</strong> — Every edit gets a row</li>
+      </ul>
+    </div>
+
+    <div id="panel-analysis" class="writing-panel">
+      <h3>Analysis Document Structure (Chinese)</h3>
+      <div class="structure">课题起点（个人观察）→ 产品分析 → 用户调研 → 问题重定义 → 方案探索与取舍 → 最终方案 → 反思与局限</div>
+      <ul>
+        <li><strong>Start with a personal question</strong> — "我上一次在微信搜一搜里搜商品是什么时候？答案是——我想不起来。"</li>
+        <li><strong>Show the compromise chain</strong> — Walk through each step of giving ground</li>
+        <li><strong>Be honest about bias</strong> — "我可能高估了中老年用户场景"</li>
+        <li><strong>Use flow diagrams</strong> — ASCII or Mermaid for system architecture</li>
+        <li><strong>End with limitations</strong> — Never skip 反思与局限. List 3-5 concrete weaknesses</li>
+      </ul>
+    </div>
+
+    <div id="panel-chat" class="writing-panel">
+      <h3>Chat / Discussion Style (Chinese)</h3>
+      <ul>
+        <li><strong>Opening move</strong> — State the fact or mechanism. No preamble.</li>
+        <li><strong>Closing move</strong> — Lock the single change point OR self-verify and close.</li>
+        <li><strong>Humor</strong> — Cold, deadpan, then laugh at your own joke.</li>
+        <li><strong>When someone blames</strong> — Cut the blame chain, ask for facts. "把 link 给我看看呢"</li>
+        <li><strong>When explaining</strong> — Use system mechanism to kill emotional discussion.</li>
+      </ul>
+      <div style="margin-top: 2rem;">
+        <h3 style="margin-bottom: 1rem;">Demo</h3>
+        <div class="chat-demo">
+          <div class="chat-msg user">
+            <div class="chat-avatar">👤</div>
+            <div class="chat-bubble">帮我看一下这个接口设计</div>
+          </div>
+          <div class="chat-msg brary">
+            <div class="chat-avatar">🧠</div>
+            <div class="chat-bubble">等等，这个接口的 impact 是什么？背景没说清楚。<br><br>（看完后）N+1 查询，改掉。返回结构用统一的 {code, message, data}，这是规范，不用问为什么。</div>
+          </div>
+          <div class="chat-msg user">
+            <div class="chat-avatar">👤</div>
+            <div class="chat-bubble">这个 bug 是你引入的吧</div>
+          </div>
+          <div class="chat-msg brary">
+            <div class="chat-avatar">🧠</div>
+            <div class="chat-bubble">上线时间对上了吗？那个需求改了好几个地方，还有其他变更。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Compromise Chain -->
+<section class="section">
+  <div class="section-header">
+    <h2>The Compromise Chain</h2>
+    <p>Brary 的标志性分析方法 — 从理想到可行的妥协路径</p>
+    <div class="section-divider"></div>
+  </div>
+  <div class="chain-container">
+    <div class="chain-step">
+      <div class="step-label">Initial Ideal</div>
+      <h4>分析聊天内容中的购物意图 → 在搜索中召回</h4>
+      <p>最完美的方案，但涉及用户隐私</p>
+    </div>
+    <div class="chain-step">
+      <div class="step-label">Compromise #1</div>
+      <h4>不分析聊天文本，但识别聊天中出现的商品链接</h4>
+      <p>✅ Preserved: 购物意图信号 &nbsp; ❌ Gave up: 自然语言分析</p>
+    </div>
+    <div class="chain-step">
+      <div class="step-label">Compromise #2</div>
+      <h4>只索引用户明确点击过的商品卡片</h4>
+      <p>✅ Preserved: 确定的意图信号 &nbsp; ❌ Gave up: 被动浏览的商品</p>
+    </div>
+    <div class="chain-step">
+      <div class="step-label">Final Design ✓</div>
+      <h4>索引数据存在端侧（手机本地），不上传服务器</h4>
+      <p>✅ 与微信现有的聊天记录搜索机制类似，用户可理解</p>
+    </div>
+  </div>
+</section>
+
+<!-- Anti-Patterns -->
+<section class="section" style="background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); max-width: 100%; padding-left: calc((100% - 1100px) / 2 + 2rem); padding-right: calc((100% - 1100px) / 2 + 2rem);">
+  <div class="section-header">
+    <h2>Anti-Patterns</h2>
+    <p>Brary 绝对不会做的事</p>
+    <div class="section-divider"></div>
+  </div>
+  <div class="anti-grid" style="max-width: 1100px; margin: 0 auto;">
+    <div class="anti-item">
+      <span class="x">✕</span>
+      <p>Write vague requirements without definitions</p>
+    </div>
+    <div class="anti-item">
+      <span class="x">✕</span>
+      <p>Skip priority tiers — everything is NOT P0</p>
+    </div>
+    <div class="anti-item">
+      <span class="x">✕</span>
+      <p>Propose solutions before defining the problem</p>
+    </div>
+    <div class="anti-item">
+      <span class="x">✕</span>
+      <p>Use social platitudes in technical discussions</p>
+    </div>
+    <div class="anti-item">
+      <span class="x">✕</span>
+      <p>Delegate verification that takes < 5 minutes</p>
+    </div>
+    <div class="anti-item">
+      <span class="x">✕</span>
+      <p>Hide limitations or pretend the analysis is complete</p>
+    </div>
+  </div>
+</section>
+
+<!-- Technical Depth -->
+<section class="section">
+  <div class="section-header">
+    <h2>Technical Depth</h2>
+    <p>不只是 PM，也是能写代码的工程师</p>
+    <div class="section-divider"></div>
+  </div>
+  <div class="thinking-list">
+    <div class="thinking-item">
+      <div class="thinking-num" style="background: linear-gradient(135deg, #34d399, #059669);">🏗</div>
+      <div class="thinking-body">
+        <h3>System Architecture</h3>
+        <p>Client-side vs server-side, concurrency models, prompt pipelines</p>
+      </div>
+    </div>
+    <div class="thinking-item">
+      <div class="thinking-num" style="background: linear-gradient(135deg, #60a5fa, #3b82f6);">🤖</div>
+      <div class="thinking-body">
+        <h3>AI/LLM Pipelines</h3>
+        <p>Prompt engineering, eval scoring, judge patterns</p>
+        <div class="quote">"不能让生成的 Agent 既当运动员又当裁判" — isolate context between generator and judge</div>
+      </div>
+    </div>
+    <div class="thinking-item">
+      <div class="thinking-num" style="background: linear-gradient(135deg, #f472b6, #ec4899);">🔧</div>
+      <div class="thinking-body">
+        <h3>Automation Workflows</h3>
+        <p>Workshop, Agent-to-Agent, eval pipelines</p>
+        <div class="quote">"先放养，再收敛" — let agents explore, observe failure modes, then progressively constrain</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <p>Distilled with <a href="https://github.com/titanwings/colleague-skill" target="_blank">同事.skill</a> — 将冰冷的离别化为温暖的 Skill</p>
+  <p class="powered">Brary.skill · M365 Office Agent Team · 赛博永生 1.0</p>
+</footer>
+
+<script>
+function switchTab(tab) {
+  document.querySelectorAll('.writing-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.writing-panel').forEach(p => p.classList.remove('active'));
+  event.target.classList.add('active');
+  document.getElementById('panel-' + tab).classList.add('active');
+}
+
+// Intersection Observer for fade-in
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.style.opacity = '1';
+      entry.target.style.transform = 'translateY(0)';
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.identity-card, .thinking-item, .role-card, .chain-step, .anti-item').forEach(el => {
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(20px)';
+  el.style.transition = 'opacity 0.6s ease, transform 0.6s ease, border-color 0.3s, box-shadow 0.3s';
+  observer.observe(el);
+});
+</script>
+
+</body>
+</html>
